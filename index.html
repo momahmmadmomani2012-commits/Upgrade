@@ -7,40 +7,173 @@
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#ff6b9d">
   <style>
+    :root {
+      --bg: #0f0f1e;
+      --card: #191930;
+      --text: #ffffff;
+      --muted: #a6a6c2;
+      --grad: linear-gradient(135deg, #ffd60a, #ff6b9d);
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #0f0f1e;
-      color: #ffffff;
+      background: var(--bg);
+      color: var(--text);
       font-family: system-ui, -apple-system, sans-serif;
-      text-align: center;
-      padding: 24px;
+      padding: 20px 16px 40px;
     }
+    .app { max-width: 520px; margin: 0 auto; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
     .badge {
-      display: inline-block;
-      padding: 10px 22px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #ffd60a, #ff6b9d);
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--grad);
       color: #0f0f1e;
       font-weight: 900;
-      letter-spacing: 3px;
-      margin-bottom: 16px;
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+    .streak {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .tab {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--grad); color: #0f0f1e; border-color: transparent; }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .task {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .task:last-child { border-bottom: none; }
+    .task input { width: 20px; height: 20px; accent-color: #ff6b9d; }
+    .done { text-decoration: line-through; color: var(--muted); }
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      background: #0f0f1e;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 15px;
+    }
+    .actions { display: flex; gap: 8px; margin-top: 12px; }
+    button.secondary {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 600;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <main>
-    <div class="badge">UPGRADE</div>
-    <h1>Upgrade</h1>
-    <p>PWA shell live. Paste your full Glow-Up OS app code here when ready.</p>
+  <main class="app">
+    <header>
+      <div class="badge">UPGRADE</div>
+      <div class="streak" id="streakBox">Streak: 0d</div>
+    </header>
+    <nav class="tabs" aria-label="Sections">
+      <button class="tab active" data-tab="morning">Morning</button>
+      <button class="tab" data-tab="night">Night</button>
+      <button class="tab" data-tab="checkin">Check-in</button>
+    </nav>
+    <section class="card" id="panel"></section>
+    <div class="actions">
+      <button class="secondary" id="resetDay">Reset Today</button>
+      <button class="secondary" id="bumpStreak">+1 Streak Day</button>
+    </div>
   </main>
   <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js');
+    const KEY = 'upgrade_os_v1';
+    const defaults = {
+      tab: 'morning',
+      streak: 0,
+      note: '',
+      tasks: {
+        morning: [
+          { id: 'm1', label: 'Hydrate (500 ml water)', done: false },
+          { id: 'm2', label: 'Skincare & sunscreen', done: false },
+          { id: 'm3', label: 'Top 1 priority block', done: false }
+        ],
+        night: [
+          { id: 'n1', label: 'Screens off 45 min before sleep', done: false },
+          { id: 'n2', label: 'Prep tomorrow outfit / bag', done: false },
+          { id: 'n3', label: 'Cleanser & moisturizer', done: false }
+        ]
+      }
+    };
+    const state = JSON.parse(localStorage.getItem(KEY) || 'null') || defaults;
+    const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+
+    function render() {
+      document.getElementById('streakBox').textContent = `Streak: ${state.streak}d`;
+      document.querySelectorAll('.tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === state.tab);
       });
+      const panel = document.getElementById('panel');
+      if (state.tab === 'checkin') {
+        panel.innerHTML = `<textarea id="noteBox" placeholder="Quick wins, energy, focus notes...">${state.note.replace(/</g, '&lt;')}</textarea>`;
+        document.getElementById('noteBox').addEventListener('input', e => {
+          state.note = e.target.value;
+          save();
+        });
+        return;
+      }
+      const list = state.tasks[state.tab];
+      panel.innerHTML = list.map(t => `
+        <label class="task">
+          <input type="checkbox" data-id="${t.id}" ${t.done ? 'checked' : ''}>
+          <span class="${t.done ? 'done' : ''}">${t.label}</span>
+        </label>
+      `).join('');
+      panel.querySelectorAll('input[type="checkbox"]').forEach(box => {
+        box.addEventListener('change', () => {
+          const item = list.find(x => x.id === box.dataset.id);
+          if (item) { item.done = box.checked; save(); render(); }
+        });
+      });
+    }
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => { state.tab = btn.dataset.tab; save(); render(); });
+    });
+    document.getElementById('resetDay').addEventListener('click', () => {
+      ['morning', 'night'].forEach(k => state.tasks[k].forEach(t => t.done = false));
+      save(); render();
+    });
+    document.getElementById('bumpStreak').addEventListener('click', () => {
+      state.streak += 1; save(); render();
+    });
+
+    render();
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
     }
   </script>
 </body>
