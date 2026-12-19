@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Upgrade</title>
-  <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#ff6b9d">
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0f0f1e" />
   <style>
     :root {
       --bg: #0f0f1e;
       --card: #191930;
+      --card-border: #2a2a4a;
       --text: #ffffff;
       --muted: #a6a6c2;
       --grad: linear-gradient(135deg, #ffd60a, #ff6b9d);
@@ -20,161 +21,874 @@
       min-height: 100vh;
       background: var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, sans-serif;
-      padding: 20px 16px 40px;
-    }
-    .app { max-width: 520px; margin: 0 auto; }
-    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-    .badge {
-      padding: 8px 14px;
-      border-radius: 12px;
-      background: var(--grad);
-      color: #0f0f1e;
-      font-weight: 900;
-      letter-spacing: 2px;
-      font-size: 13px;
-    }
-    .streak {
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,0.1);
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .tab {
-      background: var(--card);
-      color: var(--muted);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 12px;
-      padding: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .tab.active { background: var(--grad); color: #0f0f1e; border-color: transparent; }
-    .card {
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 16px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
       padding: 14px;
     }
-    .task {
+    .app { width: 100%; max-width: 480px; padding-bottom: 44px; }
+    header {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 6px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
     }
-    .task:last-child { border-bottom: none; }
-    .task input { width: 20px; height: 20px; accent-color: #ff6b9d; }
-    .done { text-decoration: line-through; color: var(--muted); }
-    textarea {
-      width: 100%;
-      min-height: 120px;
+    .brand {
+      background: var(--grad);
+      color: #0f0f1e;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      padding: 7px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .hud { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--card-border);
+      border-radius: 11px;
+      padding: 9px 2px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--grad); color: #0f0f1e; border-color: transparent; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+    h2 { margin: 0 0 10px; font-size: 1.02rem; }
+    .muted { color: var(--muted); font-size: 0.83rem; line-height: 1.38; }
+    .progress-wrap {
+      background: #0f0f1e;
+      border-radius: 999px;
+      height: 11px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+      border: 1px solid var(--card-border);
+    }
+    .progress-bar { height: 100%; background: var(--grad); width: 0%; transition: width 0.25s ease; }
+    .stats-grid, .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .profile-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .stat-box {
+      background: #0f0f1e;
+      border: 1px solid var(--card-border);
+      border-radius: 13px;
+      padding: 10px;
+    }
+    .stat-val { font-size: 1.12rem; font-weight: 800; margin-top: 3px; }
+    .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .btn {
       background: #0f0f1e;
       color: var(--text);
-      border: 1px solid rgba(255,255,255,0.14);
+      border: 1px solid var(--card-border);
       border-radius: 12px;
-      padding: 12px;
-      font-family: inherit;
-      font-size: 15px;
-    }
-    .actions { display: flex; gap: 8px; margin-top: 12px; }
-    button.secondary {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-weight: 600;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
       cursor: pointer;
+    }
+    .btn-primary { background: var(--grad); color: #0f0f1e; border-color: transparent; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .checklist { display: flex; flex-direction: column; gap: 9px; }
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px;
+      background: #0f0f1e;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .item input[type="checkbox"] { width: 20px; height: 20px; accent-color: #ff6b9d; flex-shrink: 0; }
+    .item-text { display: flex; flex-direction: column; flex: 1; }
+    .item-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .reward-tag { font-size: 0.74rem; color: #ffd60a; font-weight: 700; }
+    .item.done span.item-title { text-decoration: line-through; color: var(--muted); }
+    .slider-group { margin-bottom: 12px; }
+    .slider-label { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 5px; }
+    input[type="range"], select, textarea, input[type="number"], input[type="time"] {
+      width: 100%;
+      accent-color: #ff6b9d;
+    }
+    select, textarea, input[type="number"], input[type="time"] {
+      background: #0f0f1e;
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .gate-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #0f0f1e;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .gate-badge {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .gate-locked { background: rgba(255, 107, 157, 0.18); color: #ff6b9d; border: 1px solid #ff6b9d; }
+    .gate-open { background: rgba(52, 211, 153, 0.18); color: #34d399; border: 1px solid #34d399; }
+    .prayer-row {
+      display: grid;
+      grid-template-columns: 76px 1fr auto auto;
+      gap: 7px;
+      align-items: center;
+      background: #0f0f1e;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+    .prayer-row label { display: flex; align-items: center; gap: 5px; font-size: 0.8rem; font-weight: 700; }
+    .coach-stage {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      background: #0f0f1e;
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .avatar-wrap { width: 96px; height: 112px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .speech-bubble {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      flex: 1;
+    }
+    .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    .shop-card {
+      background: #0f0f1e;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--grad);
+      color: #0f0f1e;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      display: none;
+      z-index: 50;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 22, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
     }
   </style>
 </head>
 <body>
   <main class="app">
     <header>
-      <div class="badge">UPGRADE</div>
-      <div class="streak" id="streakBox">Streak: 0d</div>
+      <div class="brand">Upgrade</div>
+      <div class="hud">
+        <div class="pill">Lv.<span id="hudLevel">1</span> <span class="muted" id="hudRank">Rookie</span></div>
+        <div class="pill">🪙 <span id="hudCoins">0</span></div>
+        <div class="pill">🔥 <span id="hudStreak">0</span>d</div>
+      </div>
     </header>
-    <nav class="tabs" aria-label="Sections">
-      <button class="tab active" data-tab="morning">Morning</button>
-      <button class="tab" data-tab="night">Night</button>
-      <button class="tab" data-tab="checkin">Check-in</button>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab-btn active" data-tab="home">Home</button>
+      <button class="tab-btn" data-tab="morning">Morning</button>
+      <button class="tab-btn" data-tab="workout">Workout</button>
+      <button class="tab-btn" data-tab="night">Night</button>
+      <button class="tab-btn" data-tab="checkin">Check-in</button>
+      <button class="tab-btn" data-tab="coach">Coach</button>
     </nav>
-    <section class="card" id="panel"></section>
+
+    <!-- HOME -->
+    <section id="panel-home" class="panel active">
+      <div class="card">
+        <h2>Focus Gate (Soft Accountability)</h2>
+        <div class="gate-banner">
+          <div>
+            <div id="gateDetail" style="font-size:0.88rem; font-weight:700;">Finish Workout to unlock free time</div>
+            <div class="muted">Web PWAs cannot block other apps—use OS Screen Time / AppBlock for hard locks.</div>
+          </div>
+          <span id="gateBadge" class="gate-badge gate-locked">LOCKED</span>
+        </div>
+        <button class="btn" id="copyGateRuleBtn" style="width:100%;">Copy Focus Gate Rule</button>
+      </div>
+
+      <div class="card">
+        <h2>Level &amp; XP</h2>
+        <div class="muted"><span id="xpText">0 / 100 XP</span> · Next level bonus: +25 🪙</div>
+        <div class="progress-wrap"><div class="progress-bar" id="xpBar"></div></div>
+        <h2 style="margin-top:14px;">Today's Progress</h2>
+        <div class="muted"><span id="doneCount">0</span> of <span id="totalCount">0</span> tasks completed</div>
+        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="stats-grid">
+          <div class="stat-box"><div class="muted">Presence</div><div class="stat-val" id="homePresence">7.0/10</div></div>
+          <div class="stat-box"><div class="muted">Coins</div><div class="stat-val" id="homeCoins">0</div></div>
+          <div class="stat-box"><div class="muted">Streak</div><div class="stat-val" id="homeStreak">0d</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Quick Jump</h2>
+        <div class="quick-grid">
+          <button class="btn" data-jump="morning">Morning</button>
+          <button class="btn" data-jump="workout">Workout</button>
+          <button class="btn" data-jump="night">Night</button>
+          <button class="btn" data-jump="checkin">Looks &amp; Profile</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MORNING -->
+    <section id="panel-morning" class="panel">
+      <div class="card"><h2>Morning Routine</h2><div class="checklist" id="list-morning"></div></div>
+    </section>
+
+    <!-- WORKOUT -->
+    <section id="panel-workout" class="panel">
+      <div class="card"><h2>Workout</h2><div class="checklist" id="list-workout"></div></div>
+    </section>
+
+    <!-- NIGHT -->
+    <section id="panel-night" class="panel">
+      <div class="card"><h2>Night Routine</h2><div class="checklist" id="list-night"></div></div>
+    </section>
+
+    <!-- CHECK-IN, TRUTHFUL LOOKS/PRESENCE, PROFILE & PRAYERS -->
+    <section id="panel-checkin" class="panel">
+      <div class="card">
+        <h2>Truthful Looks &amp; Presence Rating</h2>
+        <div class="muted" style="margin-bottom:10px;">
+          No objective "attractiveness score" exists from stats alone. Rate controllable signals honestly (1–10):
+        </div>
+        <div class="slider-group">
+          <div class="slider-label"><span>Grooming &amp; Hair</span><strong id="val-grooming">7/10</strong></div>
+          <input type="range" min="1" max="10" value="7" id="rate-grooming" />
+        </div>
+        <div class="slider-group">
+          <div class="slider-label"><span>Skin &amp; Hygiene</span><strong id="val-skin">7/10</strong></div>
+          <input type="range" min="1" max="10" value="7" id="rate-skin" />
+        </div>
+        <div class="slider-group">
+          <div class="slider-label"><span>Physique &amp; Posture</span><strong id="val-physique">7/10</strong></div>
+          <input type="range" min="1" max="10" value="7" id="rate-physique" />
+        </div>
+        <div class="slider-group">
+          <div class="slider-label"><span>Style &amp; Fit</span><strong id="val-style">7/10</strong></div>
+          <input type="range" min="1" max="10" value="7" id="rate-style" />
+        </div>
+        <div class="stat-box" style="margin-bottom:10px;">
+          <div class="muted">Controllable Presence Average</div>
+          <div class="stat-val" id="presenceAvg">7.0 / 10</div>
+        </div>
+        <button class="btn btn-primary" id="saveCheckinBtn" style="width:100%;">Log Check-in (+15 XP, +10 🪙 once/day)</button>
+      </div>
+
+      <div class="card">
+        <h2>Context Profile (Age, Height, Weight, Gender)</h2>
+        <div class="profile-grid">
+          <div><div class="muted">Age</div><input type="number" id="profAge" min="10" max="120" placeholder="—" /></div>
+          <div><div class="muted">Height (cm)</div><input type="number" id="profHeight" min="100" max="250" placeholder="—" /></div>
+          <div><div class="muted">Weight (kg)</div><input type="number" id="profWeight" min="30" max="300" placeholder="—" /></div>
+        </div>
+        <div class="profile-grid-2">
+          <div>
+            <div class="muted">Gender</div>
+            <select id="profGender">
+              <option value="unspecified">Prefer not to say</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="stat-box" style="margin-top:0; padding:8px 10px;">
+            <div class="muted">Rough BMI Context</div>
+            <div id="bmiReadout" style="font-size:0.86rem; font-weight:700; margin-top:2px;">Enter H &amp; W</div>
+          </div>
+        </div>
+        <div class="muted" style="margin-top:6px;">BMI is a rough height/weight ratio—it cannot separate muscle from fat or measure looks.</div>
+        <div style="margin-top:8px;">
+          <div class="muted">Goals</div>
+          <textarea id="profGoals" placeholder="Strength, lean bulk, skin clarity, consistency..." style="min-height:64px;"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Prayer Reminders (Optional)</h2>
+        <label class="item" style="margin-bottom:10px;">
+          <input type="checkbox" id="requirePrayerGate" />
+          <div class="item-text">
+            <span class="item-title">Require enabled prayers in Focus Gate</span>
+            <span class="item-sub">Off by default; workout is always required</span>
+          </div>
+        </label>
+        <div id="prayerList"></div>
+        <button class="btn" id="enableNotifBtn" style="width:100%; margin-top:4px;">Enable Browser Notifications</button>
+      </div>
+
+      <div class="card">
+        <h2>Daily Check-in Note</h2>
+        <textarea id="checkinNote" placeholder="Honest takeaway for today..."></textarea>
+      </div>
+    </section>
+
+    <!-- COACH -->
+    <section id="panel-coach" class="panel">
+      <div class="card">
+        <h2>AI Coach</h2>
+        <div class="coach-stage">
+          <div class="avatar-wrap" id="avatarSvg"></div>
+          <div class="speech-bubble" id="coachSpeech">Loading coaching line...</div>
+        </div>
+        <div class="quick-grid">
+          <button class="btn btn-primary" id="speakBtn">Speak Advice</button>
+          <button class="btn" id="copyPromptBtn">Copy LLM Prompt</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Coach Looks &amp; Voice</h2>
+        <div class="slider-group">
+          <div class="slider-label"><span>Style / Looks</span></div>
+          <select id="coachLook">
+            <option value="cyber">Cyber Glow</option>
+            <option value="classic">Classic Gold</option>
+            <option value="stealth">Stealth Neon</option>
+          </select>
+        </div>
+        <div class="slider-group">
+          <div class="slider-label"><span>Voice</span></div>
+          <select id="voiceSelect"><option value="">Default Device Voice</option></select>
+        </div>
+        <div class="slider-group">
+          <div class="slider-label"><span>Voice Pitch</span><strong id="pitchVal">1.0</strong></div>
+          <input type="range" min="0.6" max="1.6" step="0.1" value="1.0" id="voicePitch" />
+        </div>
+        <div class="slider-group">
+          <div class="slider-label"><span>Voice Speed</span><strong id="rateVal">1.0</strong></div>
+          <input type="range" min="0.7" max="1.4" step="0.1" value="1.0" id="voiceRate" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Clothes Shop (🪙 <span id="shopCoins">0</span>)</h2>
+        <div class="shop-grid" id="clothesShop"></div>
+      </div>
+    </section>
+
     <div class="actions">
-      <button class="secondary" id="resetDay">Reset Today</button>
-      <button class="secondary" id="bumpStreak">+1 Streak Day</button>
+      <button class="btn" id="resetTodayBtn">Reset Today</button>
+      <button class="btn" id="watchAdBtn">🎬 Ad (+15 🪙)</button>
+      <button class="btn btn-primary" id="addStreakBtn">+1 Streak</button>
     </div>
   </main>
+
+  <div class="modal-backdrop" id="adModal">
+    <div class="modal-card">
+      <h2>Simulated Rewarded Ad</h2>
+      <p class="muted" id="adStatus">Please wait 5s to claim +15 coins...</p>
+      <button class="btn btn-primary" id="claimAdBtn" disabled style="width:100%; margin-top:12px;">Claim +15 🪙</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
   <script>
-    const KEY = 'upgrade_os_v1';
-    const defaults = {
-      tab: 'morning',
-      streak: 0,
-      note: '',
-      tasks: {
-        morning: [
-          { id: 'm1', label: 'Hydrate (500 ml water)', done: false },
-          { id: 'm2', label: 'Skincare & sunscreen', done: false },
-          { id: 'm3', label: 'Top 1 priority block', done: false }
-        ],
-        night: [
-          { id: 'n1', label: 'Screens off 45 min before sleep', done: false },
-          { id: 'n2', label: 'Prep tomorrow outfit / bag', done: false },
-          { id: 'n3', label: 'Cleanser & moisturizer', done: false }
-        ]
-      }
+    const TASKS = {
+      morning: [
+        { id: "m1", title: "Hydrate (500 ml water)", sub: "Right after waking up", xp: 15, coins: 8 },
+        { id: "m2", title: "Skincare & sunscreen", sub: "Cleanse, moisturize, SPF", xp: 15, coins: 8 },
+        { id: "m3", title: "Top 1 priority block", sub: "Focus before scrolling", xp: 20, coins: 10 }
+      ],
+      workout: [
+        { id: "w1", title: "Warm-up & mobility", sub: "5–10 min", xp: 15, coins: 8 },
+        { id: "w2", title: "Push-ups", sub: "3 sets × 12–15 reps", xp: 20, coins: 12 },
+        { id: "w3", title: "Squats / Lunges", sub: "3 sets × 15 reps", xp: 20, coins: 12 },
+        { id: "w4", title: "Core / Plank", sub: "3 rounds × 45 sec", xp: 15, coins: 10 },
+        { id: "w5", title: "Cooldown & stretch", sub: "5 min", xp: 15, coins: 8 }
+      ],
+      night: [
+        { id: "n1", title: "No heavy screen time", sub: "30 min before bed", xp: 15, coins: 8 },
+        { id: "n2", title: "Night skincare", sub: "Cleanse & moisturize", xp: 15, coins: 8 },
+        { id: "n3", title: "Plan tomorrow's top task", sub: "Set clothes & essentials", xp: 15, coins: 8 }
+      ]
     };
-    const state = JSON.parse(localStorage.getItem(KEY) || 'null') || defaults;
-    const save = () => localStorage.setItem(KEY, JSON.stringify(state));
 
-    function render() {
-      document.getElementById('streakBox').textContent = `Streak: ${state.streak}d`;
-      document.querySelectorAll('.tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === state.tab);
-      });
-      const panel = document.getElementById('panel');
-      if (state.tab === 'checkin') {
-        panel.innerHTML = `<textarea id="noteBox" placeholder="Quick wins, energy, focus notes...">${state.note.replace(/</g, '&lt;')}</textarea>`;
-        document.getElementById('noteBox').addEventListener('input', e => {
-          state.note = e.target.value;
-          save();
-        });
-        return;
+    const OUTFITS = [
+      { id: "hoodie", name: "Starter Hoodie", price: 0, color: "#4c4f7a" },
+      { id: "tracksuit", name: "Neon Tracksuit", price: 45, color: "#ff6b9d" },
+      { id: "jacket", name: "Gold Bomber", price: 90, color: "#ffd60a" },
+      { id: "suit", name: "Apex Suit", price: 150, color: "#38bdf8" }
+    ];
+
+    const PRAYERS = [
+      { id: "fajr", label: "Fajr", defaultTime: "05:30" },
+      { id: "dhuhr", label: "Dhuhr", defaultTime: "12:25" },
+      { id: "asr", label: "Asr", defaultTime: "15:30" },
+      { id: "maghrib", label: "Maghrib", defaultTime: "17:40" },
+      { id: "isha", label: "Isha", defaultTime: "19:00" }
+    ];
+
+    const RANKS = ["Rookie", "Contender", "Builder", "Vanguard", "Apex", "Legend"];
+    const STORAGE_KEY = "upgrade_os_state_v6";
+
+    const defaultState = {
+      streak: 0, coins: 0, xp: 0,
+      checked: {}, claimedTasks: {}, checkinLoggedDay: "",
+      ratings: { grooming: 7, skin: 7, physique: 7, style: 7 },
+      note: "",
+      profile: { age: "", height: "", weight: "", gender: "unspecified", goals: "" },
+      requirePrayerGate: false,
+      prayers: Object.fromEntries(PRAYERS.map((p) => [p.id, { enabled: false, time: p.defaultTime, doneDay: "", firedDay: "" }])),
+      coach: { look: "cyber", outfit: "hoodie", ownedOutfits: ["hoodie"], pitch: 1.0, rate: 1.0, voiceName: "" }
+    };
+
+    let state = loadState();
+    let voices = [];
+
+    function todayKey() { return new Date().toISOString().slice(0, 10); }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const p = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...p,
+          ratings: { ...defaultState.ratings, ...(p.ratings || {}) },
+          profile: { ...defaultState.profile, ...(p.profile || {}) },
+          prayers: { ...defaultState.prayers, ...(p.prayers || {}) },
+          coach: { ...defaultState.coach, ...(p.coach || {}) }
+        };
+      } catch { return structuredClone(defaultState); }
+    }
+
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.style.display = "none"; }, 2400);
+    }
+
+    function calcLevel(xp) {
+      return { level: Math.floor(xp / 100) + 1, intoLevel: xp % 100, xpPerLevel: 100 };
+    }
+
+    function presenceAverage() {
+      const r = state.ratings;
+      return (r.grooming + r.skin + r.physique + r.style) / 4;
+    }
+
+    function updateBmiReadout() {
+      const h = Number(state.profile.height);
+      const w = Number(state.profile.weight);
+      const el = document.getElementById("bmiReadout");
+      if (!h || !w || h <= 0) { el.textContent = "Enter H & W"; return; }
+      const bmi = w / ((h / 100) ** 2);
+      const tag = bmi < 18.5 ? "Under" : bmi < 25 ? "Mid" : bmi < 30 ? "High" : "Elevated";
+      el.textContent = `${bmi.toFixed(1)} (${tag})`;
+    }
+
+    function getGateStatus() {
+      const day = todayKey();
+      const workoutDone = TASKS.workout.every((t) => Boolean(state.checked[t.id]));
+      const enabledPrayers = PRAYERS.filter((p) => state.prayers[p.id]?.enabled);
+      const prayersDone = !state.requirePrayerGate || enabledPrayers.every((p) => state.prayers[p.id]?.doneDay === day);
+      const unlocked = workoutDone && prayersDone;
+      const missing = [];
+      if (!workoutDone) missing.push("Workout");
+      if (!prayersDone) missing.push("Enabled Prayers");
+      return { unlocked, missing };
+    }
+
+    function grantRewards(xpGain, coinGain, reason) {
+      const beforeLv = calcLevel(state.xp).level;
+      state.xp += xpGain;
+      state.coins += coinGain;
+      const afterLv = calcLevel(state.xp).level;
+      let bonus = "";
+      if (afterLv > beforeLv) {
+        const lvBonus = (afterLv - beforeLv) * 25;
+        state.coins += lvBonus;
+        bonus = ` · Level Up! +${lvBonus} 🪙`;
       }
-      const list = state.tasks[state.tab];
-      panel.innerHTML = list.map(t => `
-        <label class="task">
-          <input type="checkbox" data-id="${t.id}" ${t.done ? 'checked' : ''}>
-          <span class="${t.done ? 'done' : ''}">${t.label}</span>
-        </label>
-      `).join('');
-      panel.querySelectorAll('input[type="checkbox"]').forEach(box => {
-        box.addEventListener('change', () => {
-          const item = list.find(x => x.id === box.dataset.id);
-          if (item) { item.done = box.checked; save(); render(); }
+      saveState();
+      updateHUD();
+      showToast(`${reason}: +${xpGain} XP, +${coinGain} 🪙${bonus}`);
+    }
+
+    function renderAvatar() {
+      const outfit = OUTFITS.find((o) => o.id === state.coach.outfit) || OUTFITS[0];
+      const lookColors = {
+        cyber: { aura: "#ff6b9d", visor: "#38bdf8" },
+        classic: { aura: "#ffd60a", visor: "#ffffff" },
+        stealth: { aura: "#a78bfa", visor: "#34d399" }
+      }[state.coach.look] || { aura: "#ff6b9d", visor: "#38bdf8" };
+
+      document.getElementById("avatarSvg").innerHTML = `
+        <svg width="96" height="112" viewBox="0 0 96 112" aria-label="Coach avatar">
+          <circle cx="48" cy="56" r="42" fill="${lookColors.aura}" opacity="0.18" />
+          <circle cx="48" cy="34" r="18" fill="#f3d5c5" />
+          <rect x="33" y="24" width="30" height="10" rx="5" fill="${lookColors.visor}" opacity="0.85" />
+          <circle cx="42" cy="29" r="2.5" fill="#0f0f1e" />
+          <circle cx="54" cy="29" r="2.5" fill="#0f0f1e" />
+          <path d="M22 102 C24 68, 72 68, 74 102 Z" fill="${outfit.color}" />
+          <rect x="42" y="52" width="12" height="14" rx="4" fill="#e6bfa9" />
+        </svg>
+      `;
+    }
+
+    function buildCoachAdvice() {
+      const all = [...TASKS.morning, ...TASKS.workout, ...TASKS.night];
+      const done = all.filter((t) => state.checked[t.id]).length;
+      const pct = Math.round((done / all.length) * 100);
+      const { level } = calcLevel(state.xp);
+      const avg = presenceAverage().toFixed(1);
+      const r = state.ratings;
+      const lowestEntry = Object.entries(r).sort((a, b) => a[1] - b[1])[0];
+      const goalText = state.profile.goals ? ` Goal: ${state.profile.goals}.` : "";
+      const line = `Lv.${level} · ${pct}% tasks · Presence ${avg}/10. Lowest controllable area: ${lowestEntry[0]} (${lowestEntry[1]}/10).${goalText}`;
+      document.getElementById("coachSpeech").textContent = line;
+      const ctx = `Age:${state.profile.age || "-"} H:${state.profile.height || "-"} W:${state.profile.weight || "-"} Gender:${state.profile.gender}`;
+      return `${line} Context: ${ctx}, Streak:${state.streak}d, Note:${state.note || "none"}. Be truthful and do not rate looks from stats alone.`;
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.pitch = state.coach.pitch;
+      u.rate = state.coach.rate;
+      const match = voices.find((v) => v.name === state.coach.voiceName);
+      if (match) u.voice = match;
+      window.speechSynthesis.speak(u);
+    }
+
+    function renderShop() {
+      document.getElementById("shopCoins").textContent = state.coins;
+      const wrap = document.getElementById("clothesShop");
+      wrap.innerHTML = "";
+      OUTFITS.forEach((item) => {
+        const owned = state.coach.ownedOutfits.includes(item.id);
+        const equipped = state.coach.outfit === item.id;
+        const card = document.createElement("div");
+        card.className = "shop-card";
+        card.innerHTML = `
+          <strong>${item.name}</strong>
+          <span class="muted">${owned ? (equipped ? "Equipped" : "Owned") : `${item.price} 🪙`}</span>
+          <button class="btn ${equipped ? "btn-primary" : ""}">${equipped ? "Equipped" : owned ? "Equip" : "Buy"}</button>
+        `;
+        card.querySelector("button").addEventListener("click", () => {
+          if (owned) { state.coach.outfit = item.id; saveState(); renderAvatar(); renderShop(); }
+          else if (state.coins >= item.price) {
+            state.coins -= item.price;
+            state.coach.ownedOutfits.push(item.id);
+            state.coach.outfit = item.id;
+            saveState(); updateHUD(); renderAvatar(); renderShop();
+          } else showToast("Not enough coins yet");
         });
+        wrap.appendChild(card);
       });
     }
 
-    document.querySelectorAll('.tab').forEach(btn => {
-      btn.addEventListener('click', () => { state.tab = btn.dataset.tab; save(); render(); });
-    });
-    document.getElementById('resetDay').addEventListener('click', () => {
-      ['morning', 'night'].forEach(k => state.tasks[k].forEach(t => t.done = false));
-      save(); render();
-    });
-    document.getElementById('bumpStreak').addEventListener('click', () => {
-      state.streak += 1; save(); render();
+    function renderChecklist(section) {
+      const container = document.getElementById(`list-${section}`);
+      container.innerHTML = "";
+      TASKS[section].forEach((task) => {
+        const isDone = Boolean(state.checked[task.id]);
+        const label = document.createElement("label");
+        label.className = `item${isDone ? " done" : ""}`;
+        label.innerHTML = `
+          <input type="checkbox" ${isDone ? "checked" : ""} />
+          <div class="item-text"><span class="item-title">${task.title}</span><span class="item-sub">${task.sub}</span></div>
+          <span class="reward-tag">+${task.coins}🪙</span>
+        `;
+        label.querySelector("input").addEventListener("change", (e) => {
+          state.checked[task.id] = e.target.checked;
+          label.classList.toggle("done", e.target.checked);
+          const key = `${todayKey()}_${task.id}`;
+          if (e.target.checked && !state.claimedTasks[key]) {
+            state.claimedTasks[key] = true;
+            grantRewards(task.xp, task.coins, task.title);
+          } else { saveState(); updateHUD(); }
+        });
+        container.appendChild(label);
+      });
+    }
+
+    function renderPrayers() {
+      const day = todayKey();
+      const reqEl = document.getElementById("requirePrayerGate");
+      reqEl.checked = Boolean(state.requirePrayerGate);
+      reqEl.addEventListener("change", () => { state.requirePrayerGate = reqEl.checked; saveState(); updateHUD(); });
+
+      const wrap = document.getElementById("prayerList");
+      wrap.innerHTML = "";
+      PRAYERS.forEach((p) => {
+        const cfg = state.prayers[p.id] || { enabled: false, time: p.defaultTime, doneDay: "", firedDay: "" };
+        const isDoneToday = cfg.doneDay === day;
+        const row = document.createElement("div");
+        row.className = "prayer-row";
+        row.innerHTML = `
+          <strong>${p.label}</strong>
+          <input type="time" value="${cfg.time}" />
+          <label><input type="checkbox" class="p-on" ${cfg.enabled ? "checked" : ""} /> On</label>
+          <label><input type="checkbox" class="p-done" ${isDoneToday ? "checked" : ""} /> Done</label>
+        `;
+        const timeEl = row.querySelector("input[type=time]");
+        const onEl = row.querySelector(".p-on");
+        const doneEl = row.querySelector(".p-done");
+        timeEl.addEventListener("change", () => { state.prayers[p.id] = { ...state.prayers[p.id], time: timeEl.value }; saveState(); });
+        onEl.addEventListener("change", () => { state.prayers[p.id] = { ...state.prayers[p.id], enabled: onEl.checked }; saveState(); updateHUD(); });
+        doneEl.addEventListener("change", () => {
+          state.prayers[p.id] = { ...state.prayers[p.id], doneDay: doneEl.checked ? todayKey() : "" };
+          saveState(); updateHUD();
+        });
+        wrap.appendChild(row);
+      });
+    }
+
+    function checkPrayerAlarms() {
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      const day = todayKey();
+      PRAYERS.forEach((p) => {
+        const cfg = state.prayers[p.id];
+        if (cfg && cfg.enabled && cfg.time === hhmm && cfg.firedDay !== day) {
+          cfg.firedDay = day;
+          saveState();
+          showToast(`🕌 ${p.label} prayer time`);
+          speakText(`${p.label} prayer time.`);
+          if ("Notification" in window && Notification.permission === "granted") {
+            new Notification("Upgrade Prayer Reminder", { body: `${p.label} time (${hhmm})` });
+          }
+        }
+      });
+    }
+
+    function updateHUD() {
+      const { level, intoLevel, xpPerLevel } = calcLevel(state.xp);
+      const rank = RANKS[Math.min(level - 1, RANKS.length - 1)];
+      const all = [...TASKS.morning, ...TASKS.workout, ...TASKS.night];
+      const done = all.filter((t) => state.checked[t.id]).length;
+      const pct = Math.round((done / all.length) * 100);
+      const avg = presenceAverage().toFixed(1);
+      const gate = getGateStatus();
+
+      document.getElementById("hudLevel").textContent = level;
+      document.getElementById("hudRank").textContent = rank;
+      document.getElementById("hudCoins").textContent = state.coins;
+      document.getElementById("hudStreak").textContent = state.streak;
+
+      document.getElementById("xpText").textContent = `${intoLevel} / ${xpPerLevel} XP (Total ${state.xp})`;
+      document.getElementById("xpBar").style.width = `${(intoLevel / xpPerLevel) * 100}%`;
+      document.getElementById("doneCount").textContent = done;
+      document.getElementById("totalCount").textContent = all.length;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+      document.getElementById("homePresence").textContent = `${avg}/10`;
+      document.getElementById("presenceAvg").textContent = `${avg} / 10`;
+      document.getElementById("homeCoins").textContent = state.coins;
+      document.getElementById("homeStreak").textContent = `${state.streak}d`;
+      document.getElementById("shopCoins").textContent = state.coins;
+
+      const badge = document.getElementById("gateBadge");
+      const detail = document.getElementById("gateDetail");
+      badge.textContent = gate.unlocked ? "UNLOCKED" : "LOCKED";
+      badge.className = `gate-badge ${gate.unlocked ? "gate-open" : "gate-locked"}`;
+      detail.textContent = gate.unlocked
+        ? "Focus Gate cleared for today."
+        : `Pending for Focus Gate: ${gate.missing.join(" + ")}`;
+
+      updateBmiReadout();
+      buildCoachAdvice();
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+      document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${name}`));
+    }
+
+    function initVoices() {
+      if (!("speechSynthesis" in window)) return;
+      voices = window.speechSynthesis.getVoices();
+      const sel = document.getElementById("voiceSelect");
+      const cur = state.coach.voiceName;
+      sel.innerHTML = `<option value="">Default Device Voice</option>` +
+        voices.map((v) => `<option value="${v.name}" ${v.name === cur ? "selected" : ""}>${v.name} (${v.lang})</option>`).join("");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.jump)));
+
+    ["grooming", "skin", "physique", "style"].forEach((k) => {
+      const input = document.getElementById(`rate-${k}`);
+      const label = document.getElementById(`val-${k}`);
+      input.value = state.ratings[k];
+      label.textContent = `${state.ratings[k]}/10`;
+      input.addEventListener("input", () => {
+        state.ratings[k] = Number(input.value);
+        label.textContent = `${input.value}/10`;
+        saveState(); updateHUD();
+      });
     });
 
-    render();
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
-    }
+    ["age", "height", "weight"].forEach((k) => {
+      const el = document.getElementById(`prof${k[0].toUpperCase()}${k.slice(1)}`);
+      el.value = state.profile[k] || "";
+      el.addEventListener("input", () => { state.profile[k] = el.value; saveState(); updateHUD(); });
+    });
+    const genderEl = document.getElementById("profGender");
+    genderEl.value = state.profile.gender || "unspecified";
+    genderEl.addEventListener("change", () => { state.profile.gender = genderEl.value; saveState(); updateHUD(); });
+    const goalsEl = document.getElementById("profGoals");
+    goalsEl.value = state.profile.goals || "";
+    goalsEl.addEventListener("input", () => { state.profile.goals = goalsEl.value; saveState(); buildCoachAdvice(); });
+
+    const noteEl = document.getElementById("checkinNote");
+    noteEl.value = state.note;
+    noteEl.addEventListener("input", () => { state.note = noteEl.value; saveState(); });
+
+    document.getElementById("saveCheckinBtn").addEventListener("click", () => {
+      const key = todayKey();
+      if (state.checkinLoggedDay === key) return showToast("Check-in already rewarded today");
+      state.checkinLoggedDay = key;
+      grantRewards(15, 10, "Daily Check-in");
+    });
+
+    document.getElementById("copyGateRuleBtn").addEventListener("click", () => {
+      const gate = getGateStatus();
+      const text = gate.unlocked
+        ? "Upgrade Focus Gate: UNLOCKED for today."
+        : `Upgrade Focus Gate: LOCKED until ${gate.missing.join(" and ")} are completed.`;
+      navigator.clipboard?.writeText(text).then(() => showToast("Focus Gate rule copied"));
+    });
+
+    document.getElementById("enableNotifBtn").addEventListener("click", async () => {
+      if (!("Notification" in window)) return showToast("Notifications not supported");
+      const res = await Notification.requestPermission();
+      showToast(res === "granted" ? "Notifications enabled" : "Notifications blocked");
+    });
+
+    const lookSel = document.getElementById("coachLook");
+    lookSel.value = state.coach.look;
+    lookSel.addEventListener("change", () => { state.coach.look = lookSel.value; saveState(); renderAvatar(); });
+    const pitchEl = document.getElementById("voicePitch");
+    const rateEl = document.getElementById("voiceRate");
+    pitchEl.value = state.coach.pitch; rateEl.value = state.coach.rate;
+    document.getElementById("pitchVal").textContent = state.coach.pitch.toFixed(1);
+    document.getElementById("rateVal").textContent = state.coach.rate.toFixed(1);
+    pitchEl.addEventListener("input", () => { state.coach.pitch = Number(pitchEl.value); document.getElementById("pitchVal").textContent = state.coach.pitch.toFixed(1); saveState(); });
+    rateEl.addEventListener("input", () => { state.coach.rate = Number(rateEl.value); document.getElementById("rateVal").textContent = state.coach.rate.toFixed(1); saveState(); });
+    document.getElementById("voiceSelect").addEventListener("change", (e) => { state.coach.voiceName = e.target.value; saveState(); });
+    document.getElementById("speakBtn").addEventListener("click", () => speakText(buildCoachAdvice()));
+    document.getElementById("copyPromptBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(buildCoachAdvice()).then(() => showToast("Coach prompt copied"));
+    });
+
+    document.getElementById("resetTodayBtn").addEventListener("click", () => {
+      state.checked = {}; saveState();
+      renderChecklist("morning"); renderChecklist("workout"); renderChecklist("night");
+      updateHUD(); showToast("Today's checks reset");
+    });
+    document.getElementById("addStreakBtn").addEventListener("click", () => { state.streak += 1; grantRewards(20, 15, "Streak Kept"); });
+
+    const adModal = document.getElementById("adModal");
+    const claimAdBtn = document.getElementById("claimAdBtn");
+    document.getElementById("watchAdBtn").addEventListener("click", () => {
+      let left = 5;
+      claimAdBtn.disabled = true;
+      document.getElementById("adStatus").textContent = `Please wait ${left}s to claim +15 coins...`;
+      adModal.classList.add("open");
+      const timer = setInterval(() => {
+        left -= 1;
+        if (left > 0) document.getElementById("adStatus").textContent = `Please wait ${left}s to claim +15 coins...`;
+        else { clearInterval(timer); document.getElementById("adStatus").textContent = "Ad complete!"; claimAdBtn.disabled = false; }
+      }, 1000);
+    });
+    claimAdBtn.addEventListener("click", () => { adModal.classList.remove("open"); grantRewards(5, 15, "Ad Reward"); });
+
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    if ("speechSynthesis" in window) { window.speechSynthesis.onvoiceschanged = initVoices; initVoices(); }
+
+    renderChecklist("morning"); renderChecklist("workout"); renderChecklist("night");
+    renderPrayers(); renderAvatar(); renderShop(); updateHUD();
+    setInterval(checkPrayerAlarms, 20000);
   </script>
 </body>
 </html>
