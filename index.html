@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upgrade</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#ff6b9d">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0f0f1e;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, sans-serif;
+      text-align: center;
+      padding: 24px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ffd60a, #ff6b9d);
+      color: #0f0f1e;
+      font-weight: 900;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge">UPGRADE</div>
+    <h1>Upgrade</h1>
+    <p>PWA shell live. Paste your full Glow-Up OS app code here when ready.</p>
+  </main>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+</body>
+</html>
