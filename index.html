@@ -1285,6 +1285,361 @@
       checkMidnightRollover();
       checkPrayerAlarms();
     }, 20000);
-  </script>
+  
+// ===== UPGRADE WORKOUT STUDIO =====
+(() => {
+  const panel = document.getElementById("panel-workout");
+  if (!panel || document.getElementById("workoutStudio")) return;
+
+  const plans = {
+    strength: {
+      beginner: [
+        "Bodyweight squats — 2 × 8",
+        "Wall push-ups — 2 × 8",
+        "Glute bridges — 2 × 10",
+        "Bird dogs — 2 × 6 each side"
+      ],
+      intermediate: [
+        "Bodyweight squats — 2 × 10",
+        "Incline push-ups — 2 × 8",
+        "Glute bridges — 2 × 12",
+        "Bird dogs — 2 × 8 each side"
+      ],
+      advanced: [
+        "Controlled squats — 3 × 10",
+        "Push-ups — 3 × 8",
+        "Reverse lunges — 2 × 8 each side",
+        "Plank — 3 × 20 seconds"
+      ]
+    },
+    fitness: {
+      beginner: [
+        "March in place — 2 minutes",
+        "Sit-to-stands — 2 × 8",
+        "Side steps — 2 × 30 seconds",
+        "Wall push-ups — 2 × 8"
+      ],
+      intermediate: [
+        "Brisk marching — 3 minutes",
+        "Squats — 2 × 10",
+        "Step-back taps — 2 × 10",
+        "Easy walk — 5 minutes"
+      ],
+      advanced: [
+        "Dynamic warm-up — 5 minutes",
+        "Squats — 3 × 10",
+        "Side steps — 3 × 40 seconds",
+        "Controlled lunges — 2 × 8"
+      ]
+    },
+    endurance: {
+      beginner: [
+        "Easy walk — 5 minutes",
+        "Comfortable steady movement — 5 minutes",
+        "Slow walk — 3 minutes"
+      ],
+      intermediate: [
+        "Warm-up walk — 5 minutes",
+        "Brisk walk — 3 × 2 minutes",
+        "Easy recovery walk — 2 minutes",
+        "Cool-down — 3 minutes"
+      ],
+      advanced: [
+        "Warm-up — 5 minutes",
+        "Steady cardio — 15 minutes",
+        "Easy recovery — 5 minutes"
+      ]
+    },
+    mobility: {
+      beginner: [
+        "Shoulder circles — 8 each way",
+        "Cat-cow — 6 reps",
+        "Ankle circles — 8 each side",
+        "Gentle stretching — 3 minutes"
+      ],
+      intermediate: [
+        "Cat-cow — 8 reps",
+        "Thoracic rotations — 8 each side",
+        "Hip mobility — 30 seconds each side",
+        "Easy stretching — 3 minutes"
+      ],
+      advanced: [
+        "Dynamic mobility — 5 minutes",
+        "Controlled hip mobility — 2 minutes",
+        "Thoracic rotations — 10 each side",
+        "Full-body mobility flow — 5 minutes"
+      ]
+    },
+    sports: {
+      beginner: [
+        "Marching — 2 minutes",
+        "Side steps — 3 × 20 seconds",
+        "Balance practice — 2 × 15 seconds",
+        "Easy walk — 2 minutes"
+      ],
+      intermediate: [
+        "Warm-up — 4 minutes",
+        "Side-step patterns — 3 × 30 seconds",
+        "Balance reaches — 2 × 6 each side",
+        "Cool-down — 3 minutes"
+      ],
+      advanced: [
+        "Dynamic warm-up — 5 minutes",
+        "Coordination steps — 3 × 30 seconds",
+        "Balance reaches — 3 × 8",
+        "Controlled movement circuit — 2 rounds"
+      ]
+    },
+    boxing: {
+      beginner: [
+        "Warm-up — 3 minutes",
+        "Boxing stance and guard — 3 × 30 seconds",
+        "Forward and backward footwork — 3 × 30 seconds",
+        "Side steps — 3 × 30 seconds",
+        "Light shadowboxing — 2 × 30 seconds"
+      ],
+      intermediate: [
+        "Warm-up — 4 minutes",
+        "Forward/backward footwork — 3 × 45 seconds",
+        "Lateral footwork — 3 × 30 seconds",
+        "Guard practice — 3 × 30 seconds",
+        "Light shadowboxing — 3 × 45 seconds"
+      ],
+      advanced: [
+        "Warm-up — 5 minutes",
+        "Footwork combinations — 3 × 1 minute",
+        "Balance and movement — 3 × 1 minute",
+        "Controlled shadowboxing — 3 × 1 minute"
+      ]
+    },
+    recovery: {
+      beginner: [
+        "Comfortable walk — 5 minutes",
+        "Shoulder rolls — 8 reps",
+        "Gentle ankle circles — 8 each side",
+        "Relaxed breathing — 1 minute"
+      ],
+      intermediate: [
+        "Easy walk — 5 minutes",
+        "Gentle mobility — 5 minutes",
+        "Relaxed stretching — 3 minutes"
+      ],
+      advanced: [
+        "Easy walk — 8 minutes",
+        "Gentle full-body mobility — 8 minutes",
+        "Relaxed breathing — 2 minutes"
+      ]
+    }
+  };
+
+  const labels = {
+    strength: "Strength",
+    fitness: "General fitness",
+    endurance: "Endurance",
+    mobility: "Mobility & flexibility",
+    sports: "Sports & coordination",
+    boxing: "Boxing technique",
+    recovery: "Recovery"
+  };
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #workoutStudio {
+      background:var(--card);
+      border:1px solid var(--card-border);
+      border-radius:18px;
+      padding:15px;
+      margin-bottom:12px;
+    }
+    #workoutStudio .ws-field { margin:10px 0; }
+    #workoutStudio label {
+      display:block;
+      font-size:.82rem;
+      margin-bottom:5px;
+      color:var(--muted);
+    }
+    #workoutStudio select { width:100%; }
+    #workoutStudio .ws-plan {
+      background:#0f0f1e;
+      border:1px solid var(--card-border);
+      border-radius:13px;
+      padding:12px;
+      margin-top:12px;
+    }
+    #workoutStudio li { margin:9px 0; }
+    #workoutStudio .ws-stats {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:8px;
+      margin-top:12px;
+    }
+    #workoutStudio .ws-stat {
+      background:#0f0f1e;
+      border:1px solid var(--card-border);
+      border-radius:12px;
+      padding:9px;
+      text-align:center;
+    }
+  `;
+  document.head.appendChild(style);
+
+  const studio = document.createElement("div");
+  studio.id = "workoutStudio";
+  studio.innerHTML = `
+    <h2>🏋️ Workout Studio</h2>
+    <p class="muted">Create a session that matches your goals and experience.</p>
+
+    <div class="ws-field">
+      <label for="wsGoal">Workout goal</label>
+      <select id="wsGoal">
+        <option value="strength">Strength</option>
+        <option value="fitness">General fitness</option>
+        <option value="endurance">Endurance</option>
+        <option value="mobility">Mobility & flexibility</option>
+        <option value="sports">Sports & coordination</option>
+        <option value="boxing">Boxing technique</option>
+        <option value="recovery">Recovery</option>
+      </select>
+    </div>
+
+    <div class="ws-field">
+      <label for="wsLevel">Experience level</label>
+      <select id="wsLevel">
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+      </select>
+    </div>
+
+    <div class="ws-field">
+      <label for="wsPlace">Where will you train?</label>
+      <select id="wsPlace">
+        <option value="home">At home</option>
+        <option value="gym">At the gym</option>
+        <option value="none">No equipment</option>
+      </select>
+    </div>
+
+    <div class="ws-field">
+      <label for="wsTime">Available time</label>
+      <select id="wsTime">
+        <option value="15">10–20 minutes</option>
+        <option value="25">20–35 minutes</option>
+        <option value="35">35+ minutes</option>
+      </select>
+    </div>
+
+    <button class="btn btn-primary" id="wsGenerate" style="width:100%">
+      Generate Workout
+    </button>
+
+    <div id="wsResult" aria-live="polite"></div>
+
+    <div class="ws-stats">
+      <div class="ws-stat">
+        <div class="muted">Sessions</div>
+        <strong id="wsSessions">0</strong>
+      </div>
+      <div class="ws-stat">
+        <div class="muted">Minutes</div>
+        <strong id="wsMinutes">0</strong>
+      </div>
+      <div class="ws-stat">
+        <div class="muted">Activities</div>
+        <strong id="wsActivities">0</strong>
+      </div>
+    </div>
+
+    <p class="muted" style="margin-top:12px">
+      Warm up, take breaks, and allow time for recovery.
+      Keep movements controlled. Stop if you feel pain or unwell.
+      Boxing sessions here are non-contact technique practice.
+    </p>
+  `;
+
+  panel.appendChild(studio);
+
+  const get = id => studio.querySelector("#" + id);
+  const KEY = "upgrade_workout_studio_v1";
+
+  function stats() {
+    try {
+      return JSON.parse(localStorage.getItem(KEY)) || {
+        sessions: 0, minutes: 0, activities: 0
+      };
+    } catch {
+      return { sessions: 0, minutes: 0, activities: 0 };
+    }
+  }
+
+  function updateStats() {
+    const s = stats();
+    get("wsSessions").textContent = s.sessions;
+    get("wsMinutes").textContent = s.minutes;
+    get("wsActivities").textContent = s.activities;
+  }
+
+  let selectedWorkout = [];
+  let selectedMinutes = 15;
+
+  function generateWorkout() {
+    const goal = get("wsGoal").value;
+    const level = get("wsLevel").value;
+    const place = get("wsPlace").value;
+
+    selectedWorkout = plans[goal][level];
+    selectedMinutes = Number(get("wsTime").value);
+
+    const result = get("wsResult");
+    result.replaceChildren();
+
+    const card = document.createElement("div");
+    card.className = "ws-plan";
+
+    const heading = document.createElement("h3");
+    heading.textContent = labels[goal] + " Workout";
+
+    const info = document.createElement("p");
+    info.className = "muted";
+    info.textContent =
+      level.charAt(0).toUpperCase() + level.slice(1) +
+      " · " + place + " · About " + selectedMinutes + " minutes";
+
+    const list = document.createElement("ul");
+    selectedWorkout.forEach(move => {
+      const item = document.createElement("li");
+      item.textContent = move;
+      list.appendChild(item);
+    });
+
+    const finish = document.createElement("button");
+    finish.className = "btn btn-primary";
+    finish.style.width = "100%";
+    finish.textContent = "Log Completed Session";
+
+    finish.addEventListener("click", () => {
+      const s = stats();
+      s.sessions++;
+      s.minutes += selectedMinutes;
+      s.activities += selectedWorkout.length;
+
+      localStorage.setItem(KEY, JSON.stringify(s));
+      updateStats();
+
+      finish.textContent = "Session Logged ✓";
+      finish.disabled = true;
+    });
+
+    card.append(heading, info, list, finish);
+    result.appendChild(card);
+  }
+
+  get("wsGenerate").addEventListener("click", generateWorkout);
+  updateStats();
+  generateWorkout();
+})();
+// ===== END WORKOUT STUDIO =====
+
+</script>
 </body>
 </html>
