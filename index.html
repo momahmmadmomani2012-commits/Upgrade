@@ -2,109 +2,186 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10111b">
 <title>Upgrade — Build Your Day</title>
-<link rel="manifest" href="./manifest.json">
 <style>
-:root{color-scheme:dark;--bg:#10111b;--panel:#191b2a;--panel2:#202337;--line:#30344b;--text:#f4f5fb;--muted:#a4a9c2;--a:#a78bfa;--b:#62d6c8;--gold:#ffd36e;--red:#ff8297}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#292347 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:18px 15px 100px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 20px}.brand{font-weight:900;font-size:1.35rem;letter-spacing:-.04em}.brand span{color:var(--a)}.hud{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:.78rem;font-weight:750}
-.hero{padding:22px;border:1px solid #494264;border-radius:24px;background:linear-gradient(130deg,#292342,#1b2032 65%,#18333a);margin-bottom:14px}.eyebrow{color:var(--b);font-size:.72rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}.hero h1{font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.08;letter-spacing:-.05em;margin:8px 0}.muted{color:var(--muted);font-size:.88rem}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.progress{height:9px;border-radius:20px;background:#10121e;overflow:hidden;margin:12px 0 6px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));border-radius:20px;transition:width .25s}
-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0 16px;position:sticky;top:0;padding:7px 0;background:#10111bea;backdrop-filter:blur(12px);z-index:5}
-nav button{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--muted);padding:10px 3px;font-size:.75rem;font-weight:800}nav button.active{background:var(--a);border-color:var(--a);color:#171326}
-.page{display:none}.page.active{display:block}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 12px}.card h2{font-size:1rem;margin:0 0 10px;letter-spacing:-.02em}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{background:var(--panel2);border:1px solid var(--line);padding:12px;border-radius:14px}.stat strong{display:block;font-size:1.35rem;letter-spacing:-.04em}.stat small{color:var(--muted)}
-.btn{border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);padding:10px 13px;font-weight:800}.btn.primary{background:linear-gradient(110deg,var(--a),var(--b));color:#141523;border:0}.btn.full{width:100%;margin-top:9px}.btn:disabled{opacity:.5;cursor:not-allowed}
-.tasks{display:grid;gap:8px}.task{display:flex;gap:11px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--panel2)}.task input{width:20px;height:20px;accent-color:var(--b)}.task label{flex:1}.task.done label{text-decoration:line-through;color:var(--muted)}
-.field{margin:11px 0}.field label{display:block;font-size:.82rem;color:var(--muted);font-weight:700;margin-bottom:5px}.field select,.field input,.field textarea{width:100%;background:#111421;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:11px}.field textarea{min-height:84px;resize:vertical}
-.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--muted);font-size:.8rem}.chip.active{border-color:var(--a);color:var(--text);background:#342d50}
-.plan{padding:13px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;margin-top:12px}.plan ol{padding-left:22px}.plan li{padding:4px 0}.notice{border-left:3px solid var(--b);padding:9px 12px;background:#182b30;border-radius:0 10px 10px 0;color:#d4f5ef;font-size:.83rem}
-.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.badge{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:11px}.badge.locked{opacity:.45}.badge b{display:block}.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:var(--text);color:#151624;padding:10px 16px;border-radius:999px;font-weight:800;display:none;z-index:10;box-shadow:0 8px 30px #0008}
-footer{text-align:center;color:var(--muted);font-size:.75rem;padding:15px}
-@media(min-width:600px){nav button{font-size:.86rem}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.badges{grid-template-columns:repeat(3,minmax(0,1fr))}}
+:root{color-scheme:dark;--bg:#10111b;--panel:#191b2a;--panel2:#22253a;--line:#353951;--text:#f4f5fb;--muted:#a4a9c2;--a:#a78bfa;--b:#62d6c8;--gold:#ffd36e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#30264b,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:780px;margin:auto;padding:17px 14px 100px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}.brand{font-weight:950;font-size:1.4rem;letter-spacing:-.05em}.brand span{color:var(--a)}.hud{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.pill{background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:6px 9px;font-size:.78rem;font-weight:800}
+.hero{padding:22px;border:1px solid #51466d;border-radius:23px;background:linear-gradient(130deg,#302648,#1b2034 65%,#173b3a);margin-bottom:14px}.eyebrow{color:var(--b);font-size:.7rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}.hero h1{font-size:clamp(1.8rem,6vw,2.5rem);line-height:1.08;letter-spacing:-.05em;margin:8px 0}.muted{color:var(--muted);font-size:.86rem}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.progress{height:9px;border-radius:20px;background:#10121e;overflow:hidden;margin:12px 0 6px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));border-radius:20px;transition:width .2s}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0;position:sticky;top:0;padding:7px 0;background:#10111bea;backdrop-filter:blur(12px);z-index:5}nav button{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--muted);padding:10px 2px;font-size:.75rem;font-weight:850}nav button.active{background:var(--a);color:#171326;border-color:var(--a)}
+.page{display:none}.page.active{display:block}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}.card h2{font-size:1rem;margin:0 0 10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{background:var(--panel2);border:1px solid var(--line);padding:12px;border-radius:14px}.stat strong{display:block;font-size:1.35rem}.stat small{color:var(--muted)}
+.btn{border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);padding:10px 13px;font-weight:800}.btn.primary{background:linear-gradient(110deg,var(--a),var(--b));color:#141523;border:0}.btn.full{width:100%;margin-top:9px}.btn:disabled{opacity:.5}.tasks{display:grid;gap:8px}.task{display:flex;gap:10px;align-items:center;padding:11px;border:1px solid var(--line);border-radius:13px;background:var(--panel2)}.task input{width:20px;height:20px;accent-color:var(--b)}.task label{flex:1}.task.done label{text-decoration:line-through;color:var(--muted)}
+.field{margin:11px 0}.field label{display:block;font-size:.82rem;color:var(--muted);font-weight:750;margin-bottom:5px}.field select,.field input,.field textarea{width:100%;background:#111421;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:11px}.field textarea{min-height:75px}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--muted);font-size:.8rem}.plan{padding:13px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;margin-top:12px}.plan li{padding:4px 0}.notice{border-left:3px solid var(--b);padding:10px 12px;background:#182b30;border-radius:0 10px 10px 0;color:#d4f5ef;font-size:.83rem}.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.badge{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:11px}.badge.locked{opacity:.45}.badge b{display:block}.link{color:var(--b);font-size:.83rem;font-weight:750;text-decoration:none}.link:hover{text-decoration:underline}.coach-avatar{width:76px;height:76px;border-radius:22px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:2.6rem;margin:5px 0 12px}.video-link{display:inline-block;margin-top:7px}.camera{width:100%;max-height:340px;background:#080a12;border-radius:14px;object-fit:cover;display:none}.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:var(--text);color:#151624;padding:10px 16px;border-radius:999px;font-weight:850;display:none;z-index:10;box-shadow:0 8px 30px #0008}footer{text-align:center;color:var(--muted);font-size:.75rem;padding:15px}
+@media(min-width:600px){nav button{font-size:.85rem}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.badges{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
-<body><main class="app">
-<header><div class="brand">UP<span>GRADE</span></div><div class="hud"><div class="pill">LV <span id="level">1</span></div><div class="pill">✦ <span id="xp">0</span> XP</div><div class="pill">🔥 <span id="streak">0</span></div></div></header>
-<section class="hero"><div class="eyebrow">Small steps. Real progress.</div><h1>Build a better day.</h1><p class="muted">A personal space for healthy routines, movement, skills and consistency. Progress at your own pace.</p><div class="row"><b id="levelText">Level 1 · Starter</b><span class="muted" id="xpNext">0 / 100 XP</span></div><div class="progress"><i id="xpBar"></i></div><div class="muted" id="todayText">Your day starts with one small win.</div></section>
-<nav aria-label="Main navigation"><button class="active" data-page="home">Home</button><button data-page="routines">Routines</button><button data-page="workout">Move</button><button data-page="coach">Coach</button><button data-page="progress">Progress</button></nav>
+<body>
+<main class="app">
+<header><div class="brand">UP<span>GRADE</span></div><div class="hud"><div class="pill">LV <span id="level">1</span></div><div class="pill">✦ <span id="xp">0</span> XP</div><div class="pill">🪙 <span id="coins">0</span></div><div class="pill">🔥 <span id="streak">0</span></div></div></header>
+<section class="hero"><div class="eyebrow">Small steps. Real progress.</div><h1>Build a better day.</h1><p class="muted">Your space for healthy routines, movement, skills and consistency.</p><div class="row"><b id="levelText">Level 1 · Starter</b><span class="muted" id="xpNext">0 / 100 XP</span></div><div class="progress"><i id="xpBar"></i></div><div class="muted" id="todayText">Start with one small win.</div></section>
+<nav><button class="active" data-page="home">Home</button><button data-page="routines">Routines</button><button data-page="workout">Move</button><button data-page="coach">Coach</button><button data-page="progress">Progress</button></nav>
+
 <section id="home" class="page active">
-<div class="card"><div class="row"><h2>Today's overview</h2><span class="muted" id="dateLabel"></span></div><div class="grid"><div class="stat"><strong id="tasksDone">0/0</strong><small>Routine tasks</small></div><div class="stat"><strong id="sessions">0</strong><small>Sessions logged</small></div><div class="stat"><strong id="minutes">0</strong><small>Active minutes</small></div><div class="stat"><strong id="coins">0</strong><small>Coins earned</small></div></div></div>
-<div class="card"><h2>Quick wins</h2><div class="tasks" id="quickTasks"></div><p class="muted">Choose actions that fit your day. Rest and lighter days count too.</p></div>
-<div class="card"><h2>Daily focus</h2><p id="focusText" class="muted">Pick one thing you want to make time for today.</p><div class="field"><input id="focusInput" maxlength="120" placeholder="My focus today is…"></div><button class="btn primary full" id="saveFocus">Save focus</button></div>
+<div class="card"><div class="row"><h2>Today's overview</h2><span class="muted" id="dateLabel"></span></div><div class="grid"><div class="stat"><strong id="tasksDone">0/0</strong><small>Routine tasks</small></div><div class="stat"><strong id="sessions">0</strong><small>Sessions</small></div><div class="stat"><strong id="minutes">0</strong><small>Active minutes</small></div><div class="stat"><strong id="homeCoins">0</strong><small>Coins</small></div></div></div>
+<div class="card"><h2>Quick wins</h2><div class="tasks" id="quickTasks"></div><p class="muted">Complete a task once per day to earn its reward.</p></div>
+<div class="card"><h2>Daily mission</h2><p id="missionText" class="muted">Complete at least one routine task today to claim your mission reward.</p><button class="btn primary full" id="claimMission">Claim daily mission · 15 coins</button></div>
+<div class="card"><h2>Daily focus</h2><div class="field"><input id="focusInput" maxlength="120" placeholder="My focus today is…"></div><button class="btn primary full" id="saveFocus">Save focus</button></div>
 </section>
+
 <section id="routines" class="page">
-<div class="card"><h2>Morning reset</h2><p class="muted">A calm start. You don't need to complete everything.</p><div class="tasks" id="morningTasks"></div></div>
-<div class="card"><h2>Daily care</h2><p class="muted">Simple hygiene and grooming habits, without ratings or appearance scores.</p><div class="tasks" id="careTasks"></div></div>
-<div class="card"><h2>Evening wind-down</h2><p class="muted">Make room for rest and tomorrow.</p><div class="tasks" id="nightTasks"></div></div>
+<div class="card"><h2>Morning reset</h2><p class="muted">A calm start. Choose what works for you.</p><div class="tasks" id="morningTasks"></div></div>
+<div class="card"><h2>Face-care routine</h2><p class="muted">Simple skin care is about comfort and looking after your skin—not ratings or appearance scores.</p><h3>☀️ Morning</h3><div class="tasks" id="faceMorning"></div><h3>🌙 Evening</h3><div class="tasks" id="faceNight"></div><p class="muted">Use gentle products that suit your skin. Stop using anything that causes irritation; ask a parent or healthcare professional if you are unsure.</p></div>
+<div class="card"><h2>Daily care</h2><div class="tasks" id="careTasks"></div></div>
+<div class="card"><h2>Evening wind-down</h2><div class="tasks" id="nightTasks"></div></div>
 </section>
+
 <section id="workout" class="page">
-<div class="card"><h2>Movement studio</h2><p class="muted">Choose a comfortable session. Beginner is a great place to start; you can adjust any activity or take breaks.</p>
-<div class="field"><label for="goal">Goal</label><select id="goal"><option value="general">General fitness</option><option value="strength">Strength basics</option><option value="mobility">Mobility & flexibility</option><option value="endurance">Easy endurance</option><option value="sport">Sports coordination</option><option value="boxing">Non-contact boxing technique</option><option value="recovery">Recovery day</option></select></div>
-<div class="field"><label for="levelChoice">Experience</label><select id="levelChoice"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option></select></div>
-<div class="field"><label for="place">Where?</label><select id="place"><option>At home</option><option>At the gym</option><option>No equipment</option></select></div>
-<div class="field"><label for="duration">Time available</label><select id="duration"><option value="10">About 10 minutes</option><option value="15" selected>About 15 minutes</option><option value="20">About 20 minutes</option></select></div>
+<div class="card"><h2>Movement studio</h2><p class="muted">Choose a comfortable session. Take breaks and adjust anything that doesn't suit you.</p>
+<div class="field"><label>Goal</label><select id="goal"><option value="general">General fitness</option><option value="strength">Strength basics</option><option value="mobility">Mobility & flexibility</option><option value="endurance">Easy endurance</option><option value="sport">Sports coordination</option><option value="boxing">Non-contact boxing technique</option><option value="recovery">Recovery day</option></select></div>
+<div class="field"><label>Experience</label><select id="levelChoice"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></div>
+<div class="field"><label>Where?</label><select id="place"><option>At home</option><option>At the gym</option><option>No equipment</option></select></div>
+<div class="field"><label>Time available</label><select id="duration"><option value="10">About 10 minutes</option><option value="15" selected>About 15 minutes</option><option value="20">About 20 minutes</option></select></div>
 <button class="btn primary full" id="generate">Build my session</button><div id="workoutPlan"></div></div>
-<div class="card"><h2>Training principles</h2><div class="notice">Warm up gently, use controlled movements, drink water and take breaks. Stop if something hurts or you feel unwell. Ask a qualified coach to check technique when learning new exercises. Boxing here is footwork, balance and light shadowboxing only—no contact or power targets.</div></div>
+<div class="card"><h2>Squat counter · Experimental</h2><p class="muted">Uses your camera to estimate squat movement. It may miscount and is not a certified form checker. Camera processing happens in your browser; the app does not record or upload video.</p>
+<div class="field"><label>Camera</label><select id="cameraFacing"><option value="user">Front camera</option><option value="environment">Back camera</option></select></div>
+<video id="camera" class="camera" autoplay playsinline muted></video><div class="row"><b id="repCount">Reps: 0</b><span class="muted" id="cameraStatus">Camera stopped</span></div><p class="muted" id="repFeedback">Start the camera and stand far enough back for your body to be visible.</p>
+<div class="row"><button class="btn primary" id="startCamera">Start camera</button><button class="btn" id="stopCamera">Stop</button></div><div class="row" style="margin-top:8px"><button class="btn" id="resetReps">Reset count</button><label class="muted"><input type="checkbox" id="voiceCount" checked> Voice feedback</label></div>
+</div>
+<div class="card"><h2>Training principles</h2><div class="notice">Warm up gently, use controlled movements, drink water and rest. Stop if something hurts or you feel unwell. Advanced means more coordination and practice—not extreme volume. Boxing here is footwork and light shadowboxing only, with no contact.</div></div>
 </section>
+
 <section id="coach" class="page">
-<div class="card"><div class="eyebrow">Your local guide</div><h2>Coach corner</h2><p class="muted">This is an offline coach with simple prompts, not a connected AI service.</p><div class="plan"><b id="coachTip">Consistency beats perfection. Choose one small action and begin.</b></div><button class="btn primary full" id="newTip">Give me a tip</button><button class="btn full" id="readTip">Read tip aloud</button></div>
-<div class="card"><h2>My goals</h2><div class="field"><label for="goals">What would you like to practise?</label><textarea id="goals" maxlength="500" placeholder="Examples: improve mobility, build a reading habit, practise boxing footwork…"></textarea></div><button class="btn primary full" id="saveGoals">Save goals</button></div>
+<div class="card"><div class="eyebrow">Your personal guide</div><h2>Coach corner</h2><div class="coach-avatar" id="coachAvatar">🏃</div><b id="coachName">Upgrade Coach</b><p class="muted">Your offline coach can read tips and provide voice feedback. Available voices depend on your device.</p><div class="plan"><b id="coachTip">Consistency beats perfection. Choose one small action and begin.</b></div><button class="btn primary full" id="newTip">Give me a tip</button><button class="btn full" id="readTip">Read tip aloud</button></div>
+<div class="card"><h2>Customize your coach</h2><div class="field"><label>Coach name</label><input id="coachNameInput" maxlength="24" placeholder="Upgrade Coach"></div><div class="field"><label>Coach outfit</label><select id="coachOutfit"><option value="🏃">Training outfit · Free</option><option value="🥋">Sports uniform · 20 coins</option><option value="🧢">Street style · 30 coins</option><option value="🦸">Hero outfit · 50 coins</option></select></div><div class="field"><label>Coach color</label><select id="coachColor"><option value="#a78bfa">Violet · Free</option><option value="#62d6c8">Mint · Free</option><option value="#ff9cbd">Pink · 15 coins</option><option value="#ffd36e">Gold · 25 coins</option></select></div><div class="field"><label>Voice</label><select id="voiceChoice"><option value="">Default device voice</option></select></div><button class="btn primary full" id="saveCoach">Save coach settings</button><p class="muted">Coins are earned by completing routines, workouts, missions and streak rewards. No real-money purchases are required.</p></div>
+<div class="card"><h2>My goals</h2><div class="field"><textarea id="goals" maxlength="500" placeholder="What would you like to practise?"></textarea></div><button class="btn primary full" id="saveGoals">Save goals</button></div>
 </section>
+
 <section id="progress" class="page">
-<div class="card"><h2>Your progress</h2><div class="grid"><div class="stat"><strong id="pLevel">1</strong><small>Level</small></div><div class="stat"><strong id="pXP">0</strong><small>Total XP</small></div><div class="stat"><strong id="pStreak">0</strong><small>Day streak</small></div><div class="stat"><strong id="pDays">0</strong><small>Active days</small></div></div></div>
+<div class="card"><h2>Your progress</h2><div class="grid"><div class="stat"><strong id="pLevel">1</strong><small>Level</small></div><div class="stat"><strong id="pXP">0</strong><small>Total XP</small></div><div class="stat"><strong id="pStreak">0</strong><small>Day streak</small></div><div class="stat"><strong id="pDays">0</strong><small>Active days</small></div></div><button class="btn primary full" id="claimStreak">Claim daily streak reward · 10 coins</button><p class="muted" id="streakStatus"></p></div>
 <div class="card"><h2>Achievements</h2><div class="badges" id="achievements"></div></div>
 <div class="card"><h2>Backup your progress</h2><p class="muted">Export a copy before changing browsers or clearing site data.</p><button class="btn primary full" id="export">Export backup</button><label class="btn full" for="importFile" style="display:block;text-align:center">Import backup</label><input id="importFile" type="file" accept="application/json" hidden></div>
-<div class="card"><h2>Reset this app</h2><p class="muted">This clears Upgrade 2.0 data only. Your original Upgrade data key is left untouched.</p><button class="btn full" id="reset">Reset Upgrade 2.0 data</button></div>
+<div class="card"><h2>Reset this app</h2><p class="muted">This clears Upgrade 2.0 data only.</p><button class="btn full" id="reset">Reset Upgrade data</button></div>
 </section>
-<footer>Upgrade · Built for steady, healthy progress.</footer></main><div class="toast" id="toast" role="status"></div>
+<footer>Upgrade · Build your day, one step at a time.</footer>
+</main><div class="toast" id="toast" role="status"></div>
+
 <script>
 (()=>{'use strict';
-const KEY='upgrade_v2_state_v1',OLD='upgrade_os_state_v9',STUDIO='upgrade_workout_studio_v1';
-const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-const days=['morning','care','night'];
-const taskSets={
-morning:[['Drink some water','Start gently'],['Brush teeth','Daily hygiene'],['Wash face if needed','Simple care'],['Get some daylight','If practical'],['Choose one priority','Plan your day']],
-care:[['Brush teeth','Morning or evening'],['Wash hands regularly','Hygiene'],['Shower or freshen up','As needed'],['Comb or arrange hair','No products required'],['Prepare clean clothes','Comfort and comfort']],
-night:[['Brush teeth','Before bed'],['Prepare for tomorrow','Small setup'],['Put screens aside for a little while','If it helps you unwind'],['Take a few calm breaths','Relax'],['Aim for a regular bedtime','Rest matters']]
+const KEY='upgrade_v3_state',OLD='upgrade_v2_state_v1';
+const $=id=>document.getElementById(id);
+const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const defaults=()=>({xp:0,coins:0,streak:0,lastActive:'',activeDays:[],checks:{},rewarded:{},totalTasks:0,sessions:0,minutes:0,focus:'',goals:'',tipIndex:0,history:[],missionDay:'',streakRewardDay:'',coach:{name:'Upgrade Coach',outfit:'🏃',color:'#a78bfa',voice:''}});
+function load(){try{let s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')return {...defaults(),...s,coach:{...defaults().coach,...(s.coach||{})}}}catch(e){}try{let old=JSON.parse(localStorage.getItem(OLD));if(old)return {...defaults(),xp:old.xp||0,coins:old.coins||0,streak:old.streak||0,lastActive:old.lastActive||'',activeDays:old.activeDays||[],checks:old.checks||{},sessions:old.sessions||0,minutes:old.minutes||0}}catch(e){}return defaults()}
+let state=load(),cameraStream=null,poseLandmarker=null,raf=0,repState='up',reps=0,lastSpeak=0;
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+function toast(s){let t=$('toast');t.textContent=s;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',2200)}
+function level(){return Math.floor(state.xp/100)+1}
+function active(){let d=today();if(state.lastActive!==d){let diff=state.lastActive?Math.round((new Date(d+'T12:00:00')-new Date(state.lastActive+'T12:00:00'))/86400000):0;state.streak=diff===1?state.streak+1:1;state.lastActive=d;if(!state.activeDays.includes(d))state.activeDays.push(d);state.activeDays=state.activeDays.slice(-180)}}
+function reward(key,xp,coins){let k=today()+'_'+key;if(state.rewarded[k])return false;state.rewarded[k]=true;state.xp+=xp;state.coins+=coins;active();save();render();return true}
+const tasks={
+morning:[['Drink some water','Start gently'],['Brush teeth','Daily hygiene'],['Get some daylight','If practical'],['Choose one priority','Plan your day']],
+care:[['Wash hands regularly','Hygiene'],['Shower or freshen up','As needed'],['Comb or arrange hair','No products required'],['Prepare clean clothes','Comfort']],
+night:[['Brush teeth','Before bed'],['Prepare for tomorrow','Small setup'],['Take a few calm breaths','Relax'],['Aim for a regular bedtime','Rest matters']],
+faceMorning:[['Gentle cleanser or water','Avoid scrubbing'],['Moisturizer','Use one suitable for your skin'],['SPF 30+ sunscreen','When going outdoors']],
+faceNight:[['Gentle cleanser','Remove daily dirt and sunscreen'],['Moisturizer','Keep skin comfortable']]
 };
+const tips=['Consistency beats perfection. One small action is enough to get started.','Keep movements controlled; technique matters more than speed.','A rest day is part of a healthy routine.','Practise new skills slowly before adding complexity.','Make your next step small enough to do today.','Sleep, food, hydration and recovery support learning and activity.'];
 const plans={
-general:['Easy warm-up march — 2 min','Sit-to-stands or comfortable squats — 2 sets','Wall push-ups — 2 sets','Gentle cool-down — 2 min'],
-strength:['Gentle warm-up — 3 min','Wall or incline push-ups — 2 comfortable sets','Bodyweight sit-to-stands — 2 comfortable sets','Bird-dog — 1–2 controlled sets each side'],
+general:['Easy warm-up march — 2 min','Comfortable sit-to-stands — 2 sets','Wall push-ups — 2 sets','Gentle cool-down — 2 min'],
+strength:['Gentle warm-up — 3 min','Wall or incline push-ups — 2 sets','Bodyweight squats — 2 sets','Bird-dog — 2 controlled sets'],
 mobility:['Shoulder circles — 8 each way','Cat-cow — 6 comfortable reps','Ankle circles — 8 each side','Gentle full-body stretch — 3 min'],
-endurance:['Easy walk or march — 5 min','Comfortable steady movement — 5–10 min','Slow cool-down walk — 2 min'],
-sport:['Warm-up walk — 3 min','Side steps — 3 short rounds','Balance practice near support — 2 short rounds','Cool-down — 2 min'],
-boxing:['Warm-up — 3 min','Stance and relaxed guard — 3 × 20 sec','Forward/backward steps — 3 × 20 sec','Side steps and balance — 3 × 20 sec','Light shadowboxing, relaxed — 2 × 30 sec'],
+endurance:['Easy walk or march — 5 min','Comfortable steady movement — 5–10 min','Slow cool-down — 2 min'],
+sport:['Warm-up walk — 3 min','Side steps — 3 short rounds','Balance practice near support — 2 rounds','Cool-down — 2 min'],
+boxing:['Warm-up — 3 min','Stance and relaxed guard — 3 × 20 sec','Forward/backward steps — 3 × 20 sec','Side steps — 3 × 20 sec','Light shadowboxing — 2 × 30 sec'],
 recovery:['Easy walk — 5 min','Gentle shoulder and ankle mobility — 3 min','Relaxed breathing — 1 min']
 };
-const tips=['Consistency beats perfection. One small action is enough to get started.','Keep your movements controlled; good technique matters more than speed.','A rest day is part of a healthy routine, not a missed opportunity.','For a new skill, practise slowly before adding complexity.','Make your next step small enough that you can actually do it today.','Sleep, food, hydration and recovery all support learning and activity.'];
-const achievements=[['first','First step','Complete any routine task.',s=>s.totalTasks>=1],['five','Getting started','Complete 5 routine tasks.',s=>s.totalTasks>=5],['ten','Building a rhythm','Complete 10 routine tasks.',s=>s.totalTasks>=10],['session','Move day','Log your first movement session.',s=>s.sessions>=1],['three','Three sessions','Log 3 movement sessions.',s=>s.sessions>=3],['level','Level up','Reach level 2.',s=>s.xp>=100]];
-const defaults=()=>({xp:0,coins:0,streak:0,lastActive:'',activeDays:[],checks:{},totalTasks:0,sessions:0,minutes:0,focus:'',goals:'',tipIndex:0,history:[]});
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==='object')return {...defaults(),...x}}catch(e){}
-const s=defaults();try{const old=JSON.parse(localStorage.getItem(OLD));if(old&&typeof old==='object'){s.xp=Number(old.xp)||0;s.coins=Number(old.coins)||0;s.streak=Number(old.streak)||0;s.lastActive=old.lastActive||old.lastWorkoutDay||'';s.activeDays=Array.isArray(old.activeDays)?old.activeDays:[];}}catch(e){}
-try{const w=JSON.parse(localStorage.getItem(STUDIO));if(w){s.sessions=Number(w.sessions)||0;s.minutes=Number(w.minutes)||0}}catch(e){}return s}
-let state=load();const $=id=>document.getElementById(id);const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
-function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',2100)}
-function level(){return Math.floor(state.xp/100)+1}
-function addXP(n){state.xp+=n;state.coins+=Math.max(1,Math.floor(n/5));save();render();toast(`+${n} XP earned`)}
-function markActive(){const d=today();if(state.lastActive!==d){if(state.lastActive){const prev=new Date(state.lastActive+'T12:00:00');const now=new Date(d+'T12:00:00');const diff=Math.round((now-prev)/86400000);state.streak=diff===1?state.streak+1:1}else state.streak=1;state.lastActive=d;if(!state.activeDays.includes(d))state.activeDays.push(d);state.activeDays=state.activeDays.slice(-120)}}
-function checkedCount(){return Object.values(state.checks[today()]||{}).filter(Boolean).length}
-function renderTasks(container,group){const root=$(container);root.innerHTML='';taskSets[group].forEach((t,i)=>{const id=group+'-'+i;const done=!!(state.checks[today()]||{})[id];const row=document.createElement('div');row.className='task'+(done?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=done;cb.id=container+'-'+i;const label=document.createElement('label');label.htmlFor=cb.id;label.innerHTML='<b></b><div class="muted"></div>';label.querySelector('b').textContent=t[0];label.querySelector('.muted').textContent=t[1];cb.addEventListener('change',()=>{state.checks[today()]??={};state.checks[today()][id]=cb.checked;if(cb.checked){state.totalTasks++;markActive();addXP(5)}else{state.totalTasks=Math.max(0,state.totalTasks-1);save();render()}});row.append(cb,label);root.append(row)})}
-function render(){const done=checkedCount(),total=Object.values(taskSets).reduce((a,b)=>a+b.length,0);$('level').textContent=level();$('xp').textContent=state.xp;$('streak').textContent=state.streak;$('levelText').textContent=`Level ${level()} · ${level()===1?'Starter':'Growing'} `;$('xpNext').textContent=`${state.xp%100} / 100 XP`;$('xpBar').style.width=(state.xp%100)+'%';$('tasksDone').textContent=`${done}/${total}`;$('sessions').textContent=state.sessions;$('minutes').textContent=state.minutes;$('coins').textContent=state.coins;$('dateLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});$('todayText').textContent=done?`${done} small wins completed today.`:'Start with one small win.';$('focusText').textContent=state.focus||'Pick one thing you want to make time for today.';$('focusInput').value=state.focus;$('goals').value=state.goals;$('pLevel').textContent=level();$('pXP').textContent=state.xp;$('pStreak').textContent=state.streak;$('pDays').textContent=state.activeDays.length;
-renderTasks('quickTasks','morning');renderTasks('morningTasks','morning');renderTasks('careTasks','care');renderTasks('nightTasks','night');
-const earned=achievements.filter(a=>a[3](state));$('achievements').innerHTML='';achievements.forEach(a=>{const el=document.createElement('div');el.className='badge'+(a[3](state)?'':' locked');el.innerHTML='<b></b><small></small>';el.querySelector('b').textContent=(a[3](state)?'🏅 ':'🔒 ')+a[1];el.querySelector('small').textContent=a[2];$('achievements').append(el)});
+const advanced={
+general:['Warm-up walk and joint circles — 3 min','Controlled squats — 2 comfortable sets','Incline push-ups — 2 comfortable sets','Bird-dog with a pause — 2 sets','Easy cool-down — 3 min'],
+strength:['Warm-up — 3 min','Slow tempo sit-to-stands — 2 sets','Incline push-ups — 2 sets','Glute bridges — 2 sets','Bird-dog — 2 sets','Cool-down — 2 min'],
+mobility:['Easy warm-up — 2 min','Cat-cow — 8 comfortable reps','World’s greatest stretch — 3 each side','Shoulder mobility — 2 min','Balance practice near support — 2 rounds'],
+endurance:['Warm-up walk — 3 min','Comfortable brisk walk or march — 8 min','Easy pace — 2 min','Repeat only if comfortable','Cool-down — 3 min'],
+sport:['Warm-up — 3 min','Side-step patterns — 3 rounds','Balance changes near support — 3 rounds','Coordination steps — 3 rounds','Cool-down — 3 min'],
+boxing:['Warm-up — 3 min','Stance and guard practice — 3 rounds','Forward, backward and side steps — 3 rounds','Light shadowboxing — 3 relaxed rounds','Cool-down — 2 min'],
+recovery:plans.recovery
+};
+function makeTask(container,group){let root=$(container);root.innerHTML='';tasks[group].forEach((t,i)=>{let key=group+'-'+i,done=!!state.checks[today()]?.[key],row=document.createElement('div');row.className='task'+(done?' done':'');let cb=document.createElement('input');cb.type='checkbox';cb.checked=done;let label=document.createElement('label');label.innerHTML='<b></b><div class="muted"></div>';label.querySelector('b').textContent=t[0];label.querySelector('.muted').textContent=t[1];cb.onchange=()=>{state.checks[today()]??={};state.checks[today()][key]=cb.checked;if(cb.checked){if(reward('task_'+key,5,1)){state.totalTasks++;save();toast('+5 XP · +1 coin')}}else{save();render()}};row.append(cb,label);root.append(row)})}
+function countDone(){return Object.values(state.checks[today()]||{}).filter(Boolean).length}
+const achievements=[['first','First step','Complete a routine task',s=>s.totalTasks>=1],['five','Getting started','Complete 5 routine tasks',s=>s.totalTasks>=5],['ten','Building a rhythm','Complete 10 routine tasks',s=>s.totalTasks>=10],['session','Move day','Log a session',s=>s.sessions>=1],['three','Three sessions','Log 3 sessions',s=>s.sessions>=3],['level','Level up','Reach level 2',s=>s.xp>=100]];
+function render(){
+let done=countDone(),total=Object.values(tasks).reduce((n,a)=>n+a.length,0);
+$('level').textContent=level();$('xp').textContent=state.xp;$('coins').textContent=state.coins;$('homeCoins').textContent=state.coins;$('streak').textContent=state.streak;
+$('levelText').textContent=`Level ${level()} · ${level()===1?'Starter':'Growing'}`;$('xpNext').textContent=`${state.xp%100} / 100 XP`;$('xpBar').style.width=(state.xp%100)+'%';
+$('tasksDone').textContent=done+'/'+total;$('sessions').textContent=state.sessions;$('minutes').textContent=state.minutes;$('dateLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+$('todayText').textContent=done?`${done} small wins completed today.`:'Start with one small win.';$('focusInput').value=state.focus;$('goals').value=state.goals;
+$('pLevel').textContent=level();$('pXP').textContent=state.xp;$('pStreak').textContent=state.streak;$('pDays').textContent=state.activeDays.length;
+makeTask('quickTasks','morning');makeTask('morningTasks','morning');makeTask('careTasks','care');makeTask('nightTasks','night');makeTask('faceMorning','faceMorning');makeTask('faceNight','faceNight');
+let claimed=state.missionDay===today();$('claimMission').disabled=claimed||done===0;$('claimMission').textContent=claimed?'Mission claimed ✓':'Claim daily mission · 15 coins';$('missionText').textContent=claimed?'Daily mission completed. Nice work.':done?'You completed a routine task. Claim your reward!':'Complete at least one routine task to unlock today’s mission.';
+$('claimStreak').disabled=state.streakRewardDay===today();$('claimStreak').textContent=state.streakRewardDay===today()?'Streak reward claimed ✓':'Claim daily streak reward · 10 coins';$('streakStatus').textContent=state.streakRewardDay===today()?'Come back tomorrow for another streak reward.':'Claim once per day.';
+$('achievements').innerHTML='';achievements.forEach(a=>{let el=document.createElement('div');el.className='badge'+(a[3](state)?'':' locked');el.innerHTML='<b></b><small></small>';el.querySelector('b').textContent=(a[3](state)?'🏅 ':'🔒 ')+a[1];el.querySelector('small').textContent=a[2];$('achievements').append(el)});
+renderCoach();
 }
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===b.dataset.page))}));
-$('saveFocus').onclick=()=>{state.focus=$('focusInput').value.trim();save();render();toast('Focus saved')};
-$('generate').onclick=()=>{const goal=$('goal').value;const level=$('levelChoice').value;const mins=Number($('duration').value);const list=plans[goal].slice();if(level==='intermediate'&&goal!=='recovery')list.push('Repeat one comfortable movement if you still feel good');const box=document.createElement('div');box.className='plan';const h=document.createElement('b');h.textContent=$('goal').selectedOptions[0].text+' · '+mins+' min';const p=document.createElement('p');p.className='muted';p.textContent=$('place').value+' · '+level+' · Adjust or skip anything that does not suit you.';const ol=document.createElement('ol');list.forEach(x=>{const li=document.createElement('li');li.textContent=x;ol.append(li)});const btn=document.createElement('button');btn.className='btn primary full';btn.textContent='Log this session';btn.onclick=()=>{if(btn.disabled)return;state.sessions++;state.minutes+=mins;state.history.push({date:today(),goal,minutes:mins});markActive();addXP(15);btn.disabled=true;btn.textContent='Session logged ✓'};box.append(h,p,ol,btn);$('workoutPlan').replaceChildren(box)};
+function renderCoach(){let c=state.coach;$('coachAvatar').textContent=c.outfit;$('coachAvatar').style.background=`linear-gradient(135deg,${c.color},#202337)`;$('coachName').textContent=c.name;$('coachNameInput').value=c.name;$('coachOutfit').value=c.outfit;$('coachColor').value=c.color}
+function speak(s){if(!('speechSynthesis'in window)){toast('Speech is not supported on this device');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(s);let v=speechSynthesis.getVoices().find(x=>x.name===state.coach.voice);if(v)u.voice=v;speechSynthesis.speak(u)}
+function videoSearch(term){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(term)}
+function addDemoLinks(list){let box=document.createElement('div');box.className='plan';let title=document.createElement('b');title.textContent='Exercise demonstrations';box.append(title);list.forEach(x=>{let p=document.createElement('p');p.style.margin='7px 0';let a=document.createElement('a');a.className='link';a.target='_blank';a.rel='noopener';a.href=videoSearch(x+' beginner exercise demonstration');a.textContent='▶ Watch: '+x;p.append(a);box.append(p)});return box}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===b.dataset.page))});
+$('saveFocus').onclick=()=>{state.focus=$('focusInput').value.trim();save();toast('Focus saved')};
+$('claimMission').onclick=()=>{if(state.missionDay===today()||countDone()<1)return;state.missionDay=today();state.coins+=15;active();save();render();toast('+15 coins · Mission complete')};
+$('claimStreak').onclick=()=>{if(state.streakRewardDay===today())return;state.streakRewardDay=today();state.coins+=10;active();save();render();toast('+10 coins · Streak reward')};
+$('generate').onclick=()=>{
+let goal=$('goal').value,lvl=$('levelChoice').value,mins=Number($('duration').value),list=(lvl==='advanced'?advanced[goal]:plans[goal]).slice();
+if(lvl==='intermediate'&&goal!=='recovery')list.push('Repeat one comfortable movement if you still feel good');
+let box=document.createElement('div');box.className='plan';let h=document.createElement('b');h.textContent=$('goal').selectedOptions[0].text+' · '+mins+' min · '+lvl;
+let p=document.createElement('p');p.className='muted';p.textContent=$('place').value+' · Take breaks whenever needed.';
+let ol=document.createElement('ol');list.forEach(x=>{let li=document.createElement('li');li.textContent=x;ol.append(li)});
+let btn=document.createElement('button');btn.className='btn primary full';btn.textContent='Log this session · +15 XP · +20 coins';
+btn.onclick=()=>{if(btn.disabled)return;state.sessions++;state.minutes+=mins;state.history.push({date:today(),goal,minutes:mins});state.xp+=15;state.coins+=20;active();save();render();btn.disabled=true;btn.textContent='Session logged ✓';toast('+15 XP · +20 coins')};
+box.append(h,p,ol,addDemoLinks(list),btn);$('workoutPlan').replaceChildren(box)
+};
 $('newTip').onclick=()=>{state.tipIndex=(state.tipIndex+1)%tips.length;$('coachTip').textContent=tips[state.tipIndex];save()};
-$('readTip').onclick=()=>{if(!('speechSynthesis'in window))return toast('Speech is not supported on this device');speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance($('coachTip').textContent))};
+$('readTip').onclick=()=>speak($('coachTip').textContent);
 $('saveGoals').onclick=()=>{state.goals=$('goals').value.trim();save();toast('Goals saved')};
-$('export').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Upgrade 2.0',version:1,state},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='upgrade-backup.json';a.click();URL.revokeObjectURL(url)};
-$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x.state||typeof x.state!=='object')throw Error();state={...defaults(),...x.state};save();render();toast('Backup restored')}catch(err){toast('That backup file is not valid')}e.target.value=''};
-$('reset').onclick=()=>{if(confirm('Reset Upgrade 2.0 data? Your original Upgrade data will remain untouched.')){localStorage.removeItem(KEY);state=defaults();save();render();toast('Upgrade 2.0 reset')}};
+function loadVoices(){let sel=$('voiceChoice'),old=state.coach.voice;sel.innerHTML='<option value="">Default device voice</option>';if(!('speechSynthesis'in window))return;speechSynthesis.getVoices().forEach(v=>{let o=document.createElement('option');o.value=v.name;o.textContent=v.name+' · '+v.lang;sel.append(o)});sel.value=old}
+if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+$('saveCoach').onclick=()=>{let outfit=$('coachOutfit').value,color=$('coachColor').value;let costs={'🥋':20,'🧢':30,'🦸':50};let colorCosts={'#ff9cbd':15,'#ffd36e':25};let cost=(costs[outfit]||0)+(colorCosts[color]||0);let old=state.coach;
+if(cost>0&&old.outfit!==outfit&&old.color!==color){if(state.coins<cost)return toast('Not enough coins yet');state.coins-=cost}
+else if(cost>0&&old.outfit!==outfit){if(state.coins<costs[outfit])return toast('Not enough coins yet');state.coins-=costs[outfit]}
+else if(cost>0&&old.color!==color){if(state.coins<colorCosts[color])return toast('Not enough coins yet');state.coins-=colorCosts[color]}
+state.coach={name:$('coachNameInput').value.trim()||'Upgrade Coach',outfit,color,voice:$('voiceChoice').value};save();render();toast('Coach customized')};
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify({app:'Upgrade',version:3,state},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='upgrade-backup.json';a.click();URL.revokeObjectURL(url)};
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.state)throw Error();state={...defaults(),...x.state,coach:{...defaults().coach,...(x.state.coach||{})}};save();render();toast('Backup restored')}catch(err){toast('Invalid backup file')}e.target.value=''};
+$('reset').onclick=()=>{if(confirm('Reset all Upgrade data on this device?')){localStorage.removeItem(KEY);state=defaults();save();render();toast('Progress reset')}};
+
+/* Camera squat counter using MediaPipe Pose Landmarker */
+const video=$('camera');
+async function startCamera(){
+try{
+if(!navigator.mediaDevices?.getUserMedia)throw Error('Camera access is unavailable. Use a modern browser over HTTPS.');
+stopCamera();
+cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:$('cameraFacing').value,width:{ideal:640},height:{ideal:480}},audio:false});
+video.srcObject=cameraStream;video.style.display='block';await video.play();
+$('cameraStatus').textContent='Loading pose detector…';
+const vision=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14');
+const fileset=await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+poseLandmarker=await vision.PoseLandmarker.createFromOptions(fileset,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',delegate:'CPU'},runningMode:'VIDEO',numPoses:1});
+$('cameraStatus').textContent='Camera on · Stand where your full body is visible';
+loop();
+}catch(e){$('cameraStatus').textContent='Could not start camera';$('repFeedback').textContent=e.message||'Check camera permission and internet connection.';stopCamera()}
+}
+function stopCamera(){cancelAnimationFrame(raf);raf=0;if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;poseLandmarker=null;video.srcObject=null;video.style.display='none';$('cameraStatus').textContent='Camera stopped'}
+function angle(a,b,c){let ab=[a.x-b.x,a.y-b.y],cb=[c.x-b.x,c.y-b.y],dot=ab[0]*cb[0]+ab[1]*cb[1],m=Math.hypot(...ab)*Math.hypot(...cb);return Math.acos(Math.max(-1,Math.min(1,dot/(m||1))))*180/Math.PI}
+function loop(){if(!poseLandmarker||!cameraStream)return;try{let result=poseLandmarker.detectForVideo(video,performance.now()),p=result.landmarks?.[0];if(!p){$('repFeedback').textContent='No rep counted: pose landmarks are not visible. Step back so more of your body is in view.'}
+else{let ids=[11,12,23,24,25,26,27,28],ok=ids.every(i=>p[i]&&p[i].visibility>.45);if(!ok){$('repFeedback').textContent='No rep counted: I cannot see your body clearly. Improve lighting and camera position.'}
+else{let left=angle(p[23],p[25],p[27]),right=angle(p[24],p[26],p[28]),knee=(left+right)/2;
+if(knee<115&&repState==='up'){repState='down';$('repFeedback').textContent='Down position detected. Stand up comfortably.'}
+if(knee>155&&repState==='down'){repState='up';reps++;$('repCount').textContent='Reps: '+reps;$('repFeedback').textContent='Rep counted. Keep the movement comfortable and controlled.';if($('voiceCount').checked&&Date.now()-lastSpeak>700){speak(String(reps));lastSpeak=Date.now()}}
+}}}catch(e){$('repFeedback').textContent='Pose detection paused. Try restarting the camera.'}raf=requestAnimationFrame(loop)}
+$('startCamera').onclick=startCamera;$('stopCamera').onclick=stopCamera;$('resetReps').onclick=()=>{reps=0;repState='up';$('repCount').textContent='Reps: 0';$('repFeedback').textContent='Counter reset.'};
+window.addEventListener('pagehide',stopCamera);
 $('coachTip').textContent=tips[state.tipIndex%tips.length];render();$('generate').click();
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
-</script></body></html>
+</script>
+</body>
+</html>
